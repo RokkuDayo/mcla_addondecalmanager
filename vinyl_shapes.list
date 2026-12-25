@@ -1,0 +1,1017 @@
+
+animal
+{
+38
+	vnyl_animal_00
+	vnyl_animal_01
+	vnyl_animal_02
+	vnyl_animal_03
+	vnyl_animal_04
+	vnyl_animal_05
+	vnyl_animal_06
+	vnyl_animal_07
+	vnyl_animal_08
+	vnyl_animal_09
+	vnyl_animal_10
+	vnyl_animal_11
+	vnyl_animal_12
+	vnyl_animal_13
+	vnyl_animal_14
+	vnyl_animal_15
+	vnyl_animal_16
+	vnyl_animal_17
+	vnyl_animal_18
+	vnyl_animal_19
+	vnyl_animal_20
+	vnyl_animal_21
+	vnyl_animal_22
+	vnyl_animal_23
+	vnyl_animal_24
+	vnyl_animal_25
+	vnyl_animal_26
+	vnyl_animal_27
+	vnyl_animal_28
+	vnyl_animal_29
+	vnyl_animal_30
+	vnyl_animal_31
+	vnyl_animal_32
+	vnyl_animal_33
+	vnyl_animal_34
+	vnyl_animal_35
+	vnyl_animal_36
+	vnyl_animal_37
+}
+
+auto
+{
+21
+	vnyl_auto_00
+	vnyl_auto_01
+	vnyl_auto_02
+	vnyl_auto_03
+	vnyl_auto_04
+	vnyl_auto_05
+	vnyl_auto_06
+	vnyl_auto_07
+	vnyl_auto_08
+	vnyl_auto_09
+	vnyl_auto_10
+	vnyl_auto_11
+	vnyl_auto_12
+	vnyl_auto_13
+	vnyl_auto_14
+	vnyl_auto_15
+	vnyl_auto_16
+	vnyl_auto_17
+	vnyl_auto_18
+	vnyl_auto_19
+	vnyl_auto_20
+}
+
+fades
+{
+28
+	vnyl_fades_00
+	vnyl_fades_01
+	vnyl_fades_02
+	vnyl_fades_03
+	vnyl_fades_04
+	vnyl_fades_05
+	vnyl_fades_06
+	vnyl_fades_07
+	vnyl_fades_08
+	vnyl_fades_09
+	vnyl_fades_10
+	vnyl_fades_11
+	vnyl_fades_12
+	vnyl_fades_13
+	vnyl_fades_14
+	vnyl_fades_15
+	vnyl_fades_16
+	vnyl_fades_17
+	vnyl_fades_18
+	vnyl_fades_19
+	vnyl_fades_20
+	vnyl_fades_21
+	vnyl_fades_22
+	vnyl_fades_23
+	vnyl_fades_24
+	vnyl_fades_25
+	vnyl_fades_26
+	vnyl_fades_27
+}
+
+flame
+{
+29
+	vnyl_flame_00
+	vnyl_flame_01
+	vnyl_flame_02
+	vnyl_flame_03
+	vnyl_flame_04
+	vnyl_flame_05
+	vnyl_flame_06
+	vnyl_flame_07
+	vnyl_flame_08
+	vnyl_flame_09
+	vnyl_flame_10
+	vnyl_flame_11
+	vnyl_flame_12
+	vnyl_flame_13
+	vnyl_flame_14
+	vnyl_flame_15
+	vnyl_flame_16
+	vnyl_flame_17
+	vnyl_flame_18
+	vnyl_flame_19
+	vnyl_flame_20
+	vnyl_flame_21
+	vnyl_flame_22
+	vnyl_flame_23
+	vnyl_flame_24
+	vnyl_flame_25
+	vnyl_flame_26
+	vnyl_flame_27
+	vnyl_flame_28
+}
+
+flourish
+{
+39
+	vnyl_flourish_00
+	vnyl_flourish_01
+	vnyl_flourish_02
+	vnyl_flourish_03
+	vnyl_flourish_04
+	vnyl_flourish_05
+	vnyl_flourish_06
+	vnyl_flourish_07
+	vnyl_flourish_08
+	vnyl_flourish_09
+	vnyl_flourish_10
+	vnyl_flourish_11
+	vnyl_flourish_12
+	vnyl_flourish_13
+	vnyl_flourish_14
+	vnyl_flourish_15
+	vnyl_flourish_16
+	vnyl_flourish_17
+	vnyl_flourish_18
+	vnyl_flourish_19
+	vnyl_flourish_20
+	vnyl_flourish_21
+	vnyl_flourish_22
+	vnyl_flourish_23
+	vnyl_flourish_24
+	vnyl_flourish_25
+	vnyl_flourish_26
+	vnyl_flourish_27
+	vnyl_flourish_28
+	vnyl_flourish_29
+	vnyl_flourish_30
+	vnyl_flourish_31
+	vnyl_flourish_32
+	vnyl_flourish_33
+	vnyl_flourish_34
+	vnyl_flourish_35
+	vnyl_flourish_36
+	vnyl_flourish_37
+	vnyl_flourish_38
+}
+
+hell
+{
+40
+	vnyl_hell_00
+	vnyl_hell_01
+	vnyl_hell_02
+	vnyl_hell_03
+	vnyl_hell_04
+	vnyl_hell_05
+	vnyl_hell_06
+	vnyl_hell_07
+	vnyl_hell_08
+	vnyl_hell_09
+	vnyl_hell_10
+	vnyl_hell_11
+	vnyl_hell_12
+	vnyl_hell_13
+	vnyl_hell_14
+	vnyl_hell_15
+	vnyl_hell_16
+	vnyl_hell_17
+	vnyl_hell_18
+	vnyl_hell_19
+	vnyl_hell_20
+	vnyl_hell_21
+	vnyl_hell_22
+	vnyl_hell_23
+	vnyl_hell_24
+	vnyl_hell_25
+	vnyl_hell_26
+	vnyl_hell_27
+	vnyl_hell_28
+	vnyl_hell_29
+	vnyl_hell_30
+	vnyl_hell_31
+	vnyl_hell_32
+	vnyl_hell_33
+	vnyl_hell_34
+	vnyl_hell_35
+	vnyl_hell_36
+	vnyl_hell_37
+	vnyl_hell_38
+	vnyl_hell_39
+}
+
+icon
+{
+53
+	vnyl_icon_00
+	vnyl_icon_01
+	vnyl_icon_02
+	vnyl_icon_03
+	vnyl_icon_04
+	vnyl_icon_05
+	vnyl_icon_06
+	vnyl_icon_07
+	vnyl_icon_08
+	vnyl_icon_09
+	vnyl_icon_10
+	vnyl_icon_11
+	vnyl_icon_12
+	vnyl_icon_13
+	vnyl_icon_14
+	vnyl_icon_15
+	vnyl_icon_16
+	vnyl_icon_17
+	vnyl_icon_18
+	vnyl_icon_19
+	vnyl_icon_20
+	vnyl_icon_21
+	vnyl_icon_22
+	vnyl_icon_23
+	vnyl_icon_24
+	vnyl_icon_25
+	vnyl_icon_26
+	vnyl_icon_27
+	vnyl_icon_28
+	vnyl_icon_29
+	vnyl_icon_30
+	vnyl_icon_31
+	vnyl_icon_32
+	vnyl_icon_33
+	vnyl_icon_34
+	vnyl_icon_35
+	vnyl_icon_36
+	vnyl_icon_37
+	vnyl_icon_38
+	vnyl_icon_39
+	vnyl_icon_40
+	vnyl_icon_41
+	vnyl_icon_42
+	vnyl_icon_43
+	vnyl_icon_44
+	vnyl_icon_45
+	vnyl_icon_46
+	vnyl_icon_47
+	vnyl_icon_48
+	vnyl_icon_49
+	vnyl_icon_50
+	vnyl_icon_51
+	vnyl_icon_52
+
+
+}
+
+mftrtxt
+{
+61
+	vnyl_mftrtxt_240sx
+	vnyl_mftrtxt_280z
+	vnyl_mftrtxt_3000gt
+	vnyl_mftrtxt_300csrt8
+	vnyl_mftrtxt_302
+	vnyl_mftrtxt_350z
+	vnyl_mftrtxt_999r
+	vnyl_mftrtxt_astonmartin
+	vnyl_mftrtxt_audi
+	vnyl_mftrtxt_boss
+	vnyl_mftrtxt_buick
+	vnyl_mftrtxt_camaroconcept
+	vnyl_mftrtxt_camarorsss
+	vnyl_mftrtxt_challengerconcept
+	vnyl_mftrtxt_challengerrt
+	vnyl_mftrtxt_chargersrt8
+	vnyl_mftrtxt_chevrolet
+	vnyl_mftrtxt_chrysler
+	vnyl_mftrtxt_cobaltss
+	vnyl_mftrtxt_corvettezo6
+	vnyl_mftrtxt_datsun
+	vnyl_mftrtxt_dodge
+	vnyl_mftrtxt_ducati
+	vnyl_mftrtxt_eclipse
+	vnyl_mftrtxt_firebird 
+	vnyl_mftrtxt_ford
+	vnyl_mftrtxt_fordgt
+	vnyl_mftrtxt_gallardo
+	vnyl_mftrtxt_gnx
+	vnyl_mftrtxt_gti
+	vnyl_mftrtxt_gtr
+	vnyl_mftrtxt_impalass
+	vnyl_mftrtxt_kawasaki
+	vnyl_mftrtxt_lamborghini
+	vnyl_mftrtxt_lancer
+	vnyl_mftrtxt_mazda
+	vnyl_mftrtxt_mercedesbenz
+	vnyl_mftrtxt_mitsubishi
+	vnyl_mftrtxt_miura
+	vnyl_mftrtxt_murcielago
+	vnyl_mftrtxt_mustang
+	vnyl_mftrtxt_ninja
+	vnyl_mftrtxt_nissan
+	vnyl_mftrtxt_pontiac
+	vnyl_mftrtxt_r32
+	vnyl_mftrtxt_r8
+	vnyl_mftrtxt_rs4
+	vnyl_mftrtxt_rx7
+	vnyl_mftrtxt_rx8
+	vnyl_mftrtxt_s4rs
+	vnyl_mftrtxt_s600
+	vnyl_mftrtxt_s7
+	vnyl_mftrtxt_saleen
+	vnyl_mftrtxt_scirocco
+	vnyl_mftrtxt_shelby
+	vnyl_mftrtxt_skyline
+	vnyl_mftrtxt_sl65amg
+	vnyl_mftrtxt_solstice
+	vnyl_mftrtxt_svtfocus
+	vnyl_mftrtxt_vantage
+	vnyl_mftrtxt_vw
+}
+
+shape
+{
+26
+	vnyl_shape_00
+	vnyl_shape_01
+	vnyl_shape_02
+	vnyl_shape_03
+	vnyl_shape_04
+	vnyl_shape_05
+	vnyl_shape_06
+	vnyl_shape_07
+	vnyl_shape_08
+	vnyl_shape_09
+	vnyl_shape_10
+	vnyl_shape_11
+	vnyl_shape_12
+	vnyl_shape_13
+	vnyl_shape_14
+	vnyl_shape_15
+	vnyl_shape_16
+	vnyl_shape_17
+	vnyl_shape_18
+	vnyl_shape_19
+	vnyl_shape_20
+	vnyl_shape_21
+	vnyl_shape_22
+	vnyl_shape_23
+	vnyl_shape_24
+	vnyl_shape_25
+}
+
+stock
+{
+21
+	vnyl_stk_dge_challenger_06_hood
+	vnyl_stk_dge_challenger_70_hdstripe
+	vnyl_stk_dge_challenger_70_sdstripe
+	vnyl_stk_duc_monster_s4r_07
+	vnyl_stk_frd_boss302_69_hood
+	vnyl_stk_frd_boss302_69_sdstripe_l
+	vnyl_stk_frd_boss302_69_sdstripe_r
+	vnyl_stk_frd_cobra_04_top
+	vnyl_stk_frd_gt_06_sdstripe_l
+	vnyl_stk_frd_gt_06_sdstripe_r
+	vnyl_stk_frd_gt_06_top
+	vnyl_stk_pon_transam_79_bird
+	vnyl_stk_pon_transam_79_text
+	vnyl_stk_sln_s281_06_sdstripe_l
+	vnyl_stk_sln_s281_06_sdstripe_r
+	vnyl_mftr_dub_01
+	vnyl_mftr_dub_02
+	vnyl_mftr_dub_03
+	vnyl_mftr_dub_04
+	vnyl_mftr_dub_05
+	vnyl_ammftr_tmobile_00
+}
+
+stripes
+{
+23
+	vnyl_stripes_00
+	vnyl_stripes_01
+	vnyl_stripes_02
+	vnyl_stripes_03
+	vnyl_stripes_04
+	vnyl_stripes_05
+	vnyl_stripes_06
+	vnyl_stripes_07
+	vnyl_stripes_08
+	vnyl_stripes_09
+	vnyl_stripes_10
+	vnyl_stripes_11
+	vnyl_stripes_12
+	vnyl_stripes_13
+	vnyl_stripes_14
+	vnyl_stripes_15
+	vnyl_stripes_16
+	vnyl_stripes_17
+	vnyl_stripes_18
+	vnyl_stripes_19
+	vnyl_stripes_20
+	vnyl_stripes_21
+	vnyl_stripes_22
+}
+
+tattoo
+{
+22
+	vnyl_tattoo_00
+	vnyl_tattoo_01
+	vnyl_tattoo_02
+	vnyl_tattoo_03
+	vnyl_tattoo_04
+	vnyl_tattoo_05
+	vnyl_tattoo_06
+	vnyl_tattoo_07
+	vnyl_tattoo_08
+	vnyl_tattoo_09
+	vnyl_tattoo_10
+	vnyl_tattoo_11
+	vnyl_tattoo_12
+	vnyl_tattoo_13
+	vnyl_tattoo_14
+	vnyl_tattoo_15
+	vnyl_tattoo_16
+	vnyl_tattoo_17
+	vnyl_tattoo_18
+	vnyl_tattoo_19
+	vnyl_tattoo_20
+	vnyl_tattoo_21
+}
+
+tears
+{
+25
+	vnyl_tears_00
+	vnyl_tears_01
+	vnyl_tears_02
+	vnyl_tears_03
+	vnyl_tears_04
+	vnyl_tears_05
+	vnyl_tears_06
+	vnyl_tears_07
+	vnyl_tears_08
+	vnyl_tears_09
+	vnyl_tears_10
+	vnyl_tears_11
+	vnyl_tears_12
+	vnyl_tears_13
+	vnyl_tears_14
+	vnyl_tears_15
+	vnyl_tears_16
+	vnyl_tears_17
+	vnyl_tears_18
+	vnyl_tears_19
+	vnyl_tears_20
+	vnyl_tears_21
+	vnyl_tears_22
+	vnyl_tears_23
+	vnyl_tears_24
+}
+
+techno
+{
+20
+	vnyl_techno_00
+	vnyl_techno_01
+	vnyl_techno_02
+	vnyl_techno_03
+	vnyl_techno_04
+	vnyl_techno_05
+	vnyl_techno_06
+	vnyl_techno_07
+	vnyl_techno_08
+	vnyl_techno_09
+	vnyl_techno_10
+	vnyl_techno_11
+	vnyl_techno_12
+	vnyl_techno_13
+	vnyl_techno_14
+	vnyl_techno_15
+	vnyl_techno_16
+	vnyl_techno_17
+	vnyl_techno_18
+	vnyl_techno_19
+}
+
+tribal
+{
+20
+	vnyl_tribal_00
+	vnyl_tribal_01
+	vnyl_tribal_02
+	vnyl_tribal_03
+	vnyl_tribal_04
+	vnyl_tribal_05
+	vnyl_tribal_06
+	vnyl_tribal_07
+	vnyl_tribal_08
+	vnyl_tribal_09
+	vnyl_tribal_10
+	vnyl_tribal_11
+	vnyl_tribal_12
+	vnyl_tribal_13
+	vnyl_tribal_14
+	vnyl_tribal_15
+	vnyl_tribal_16
+	vnyl_tribal_17
+	vnyl_tribal_18
+	vnyl_tribal_19
+}
+
+urban
+{
+26
+	vnyl_urban_00
+	vnyl_urban_01
+	vnyl_urban_02
+	vnyl_urban_03
+	vnyl_urban_04
+	vnyl_urban_05
+	vnyl_urban_06
+	vnyl_urban_07
+	vnyl_urban_08
+	vnyl_urban_09
+	vnyl_urban_10
+	vnyl_urban_11
+	vnyl_urban_12
+	vnyl_urban_13
+	vnyl_urban_14
+	vnyl_urban_15
+	vnyl_urban_16
+	vnyl_urban_17
+	vnyl_urban_18
+	vnyl_urban_19
+	vnyl_urban_20
+	vnyl_urban_21
+	vnyl_urban_22
+	vnyl_urban_23
+	vnyl_urban_24
+	vnyl_urban_25
+}
+
+weapons
+{
+23
+	vnyl_weapons_00
+	vnyl_weapons_01
+	vnyl_weapons_02
+	vnyl_weapons_03
+	vnyl_weapons_04
+	vnyl_weapons_05
+	vnyl_weapons_06
+	vnyl_weapons_07
+	vnyl_weapons_08
+	vnyl_weapons_09
+	vnyl_weapons_10
+	vnyl_weapons_11
+	vnyl_weapons_12
+	vnyl_weapons_13
+	vnyl_weapons_14
+	vnyl_weapons_15
+	vnyl_weapons_16
+	vnyl_weapons_17
+	vnyl_weapons_18
+	vnyl_weapons_19
+	vnyl_weapons_20
+	vnyl_weapons_21
+	vnyl_weapons_22
+}
+
+ammftr
+{
+63
+	vnyl_ammftr_5zig_00
+	vnyl_ammftr_act_00
+	vnyl_ammftr_aem_00
+	vnyl_ammftr_apc_00
+	vnyl_ammftr_apex_00
+	vnyl_ammftr_apr_00
+	vnyl_ammftr_ar_00
+	vnyl_ammftr_asanti_00
+	vnyl_ammftr_bbs_00
+	vnyl_ammftr_bfg_00
+	vnyl_ammftr_bomex_00
+	vnyl_ammftr_borla_00
+	vnyl_ammftr_brembo_00
+	vnyl_ammftr_buschur_00
+	vnyl_ammftr_carbontrix_00
+	vnyl_ammftr_cltchmstr_00
+	vnyl_ammftr_cntrfrce_00
+	vnyl_ammftr_cwest_00
+	vnyl_ammftr_davin_00
+	vnyl_ammftr_dc_00
+	vnyl_ammftr_dropstar_00
+	vnyl_ammftr_dub_00
+	vnyl_ammftr_eaton_00
+	vnyl_ammftr_eibach_00
+	vnyl_ammftr_espelir_00
+	vnyl_ammftr_exedy_00
+	vnyl_ammftr_flowtech_00
+	vnyl_ammftr_hks_00
+	vnyl_ammftr_hks_01
+	vnyl_ammftr_holly_00
+	vnyl_ammftr_hooker_00
+	vnyl_ammftr_iforge_00
+	vnyl_ammftr_injen_00
+	vnyl_ammftr_kami_00
+	vnyl_ammftr_konig_00
+	vnyl_ammftr_lexani_00
+	vnyl_ammftr_mac_00
+	vnyl_ammftr_momo_00
+	vnyl_ammftr_moroso_00
+	vnyl_ammftr_moser_00
+	vnyl_ammftr_muzzys_00
+	vnyl_ammftr_nos_00
+	vnyl_ammftr_paxton_00
+	vnyl_ammftr_perf_mach_00
+	vnyl_ammftr_pir_00
+	vnyl_ammftr_projectmu_00
+	vnyl_ammftr_racetech_00
+	vnyl_ammftr_rccomp_00
+	vnyl_ammftr_rksport_00
+	vnyl_ammftr_sard_00
+	vnyl_ammftr_seibon_00
+	vnyl_ammftr_sparco_00
+	vnyl_ammftr_tenzo_00
+	vnyl_ammftr_tis_00
+	vnyl_ammftr_turbo_00
+	vnyl_ammftr_vis_00
+	vnyl_ammftr_volant_00
+	vnyl_ammftr_volk_00
+	vnyl_ammftr_vortech_00
+	vnyl_ammftr_weiand_00
+	vnyl_ammftr_wingswest_00
+	vnyl_ammftr_work_00
+	vnyl_ammftr_zex_00
+}
+
+fnt_bayer
+{
+62	
+	vnyl_fnt_bayer_up_a
+	vnyl_fnt_bayer_up_b
+	vnyl_fnt_bayer_up_c
+	vnyl_fnt_bayer_up_d
+	vnyl_fnt_bayer_up_e
+	vnyl_fnt_bayer_up_f
+	vnyl_fnt_bayer_up_g
+	vnyl_fnt_bayer_up_h
+	vnyl_fnt_bayer_up_i
+	vnyl_fnt_bayer_up_j
+	vnyl_fnt_bayer_up_k
+	vnyl_fnt_bayer_up_l
+	vnyl_fnt_bayer_up_m
+	vnyl_fnt_bayer_up_n
+	vnyl_fnt_bayer_up_o
+	vnyl_fnt_bayer_up_p
+	vnyl_fnt_bayer_up_q
+	vnyl_fnt_bayer_up_r
+	vnyl_fnt_bayer_up_s
+	vnyl_fnt_bayer_up_t
+	vnyl_fnt_bayer_up_u
+	vnyl_fnt_bayer_up_v
+	vnyl_fnt_bayer_up_w
+	vnyl_fnt_bayer_up_x
+	vnyl_fnt_bayer_up_y
+	vnyl_fnt_bayer_up_z
+	vnyl_fnt_bayer_num_00
+	vnyl_fnt_bayer_num_01
+	vnyl_fnt_bayer_num_02
+	vnyl_fnt_bayer_num_03
+	vnyl_fnt_bayer_num_04
+	vnyl_fnt_bayer_num_05
+	vnyl_fnt_bayer_num_06
+	vnyl_fnt_bayer_num_07
+	vnyl_fnt_bayer_num_08
+	vnyl_fnt_bayer_num_09
+	vnyl_fnt_bayer_sc_00
+	vnyl_fnt_bayer_sc_01
+	vnyl_fnt_bayer_sc_02
+	vnyl_fnt_bayer_sc_03
+	vnyl_fnt_bayer_sc_04
+	vnyl_fnt_bayer_sc_05
+	vnyl_fnt_bayer_sc_06
+	vnyl_fnt_bayer_sc_07
+	vnyl_fnt_bayer_sc_08
+	vnyl_fnt_bayer_sc_09
+	vnyl_fnt_bayer_sc_10
+	vnyl_fnt_bayer_sc_11
+	vnyl_fnt_bayer_sc_12
+	vnyl_fnt_bayer_sc_13
+	vnyl_fnt_bayer_sc_14
+	vnyl_fnt_bayer_sc_15
+	vnyl_fnt_bayer_sc_16
+	vnyl_fnt_bayer_sc_17
+	vnyl_fnt_bayer_sc_18
+	vnyl_fnt_bayer_sc_19
+	vnyl_fnt_bayer_sc_20
+	vnyl_fnt_bayer_sc_21
+	vnyl_fnt_bayer_sc_22
+	vnyl_fnt_bayer_sc_23
+	vnyl_fnt_bayer_sc_24
+	vnyl_fnt_bayer_sc_25
+
+}
+
+fnt_railway
+{
+62
+	vnyl_fnt_railway_up_a
+	vnyl_fnt_railway_up_b
+	vnyl_fnt_railway_up_c
+	vnyl_fnt_railway_up_d
+	vnyl_fnt_railway_up_e
+	vnyl_fnt_railway_up_f
+	vnyl_fnt_railway_up_g
+	vnyl_fnt_railway_up_h
+	vnyl_fnt_railway_up_i
+	vnyl_fnt_railway_up_j
+	vnyl_fnt_railway_up_k
+	vnyl_fnt_railway_up_l
+	vnyl_fnt_railway_up_m
+	vnyl_fnt_railway_up_n
+	vnyl_fnt_railway_up_o
+	vnyl_fnt_railway_up_p
+	vnyl_fnt_railway_up_q
+	vnyl_fnt_railway_up_r
+	vnyl_fnt_railway_up_s
+	vnyl_fnt_railway_up_t
+	vnyl_fnt_railway_up_u
+	vnyl_fnt_railway_up_v
+	vnyl_fnt_railway_up_w
+	vnyl_fnt_railway_up_x
+	vnyl_fnt_railway_up_y
+	vnyl_fnt_railway_up_z
+	vnyl_fnt_railway_lo_a
+	vnyl_fnt_railway_lo_b
+	vnyl_fnt_railway_lo_c
+	vnyl_fnt_railway_lo_d
+	vnyl_fnt_railway_lo_e
+	vnyl_fnt_railway_lo_f
+	vnyl_fnt_railway_lo_g
+	vnyl_fnt_railway_lo_h
+	vnyl_fnt_railway_lo_i
+	vnyl_fnt_railway_lo_j
+	vnyl_fnt_railway_lo_k
+	vnyl_fnt_railway_lo_l
+	vnyl_fnt_railway_lo_m
+	vnyl_fnt_railway_lo_n
+	vnyl_fnt_railway_lo_o
+	vnyl_fnt_railway_lo_p
+	vnyl_fnt_railway_lo_q
+	vnyl_fnt_railway_lo_r
+	vnyl_fnt_railway_lo_s
+	vnyl_fnt_railway_lo_t
+	vnyl_fnt_railway_lo_u
+	vnyl_fnt_railway_lo_v
+	vnyl_fnt_railway_lo_w
+	vnyl_fnt_railway_lo_x
+	vnyl_fnt_railway_lo_y
+	vnyl_fnt_railway_lo_z
+	vnyl_fnt_railway_num_00
+	vnyl_fnt_railway_num_01
+	vnyl_fnt_railway_num_02
+	vnyl_fnt_railway_num_03
+	vnyl_fnt_railway_num_04
+	vnyl_fnt_railway_num_05
+	vnyl_fnt_railway_num_06
+	vnyl_fnt_railway_num_07
+	vnyl_fnt_railway_num_08
+	vnyl_fnt_railway_num_09
+
+}
+
+fnt_space
+{
+64	
+	vnyl_fnt_space_up_a
+	vnyl_fnt_space_up_b
+	vnyl_fnt_space_up_c
+	vnyl_fnt_space_up_d
+	vnyl_fnt_space_up_e
+	vnyl_fnt_space_up_f
+	vnyl_fnt_space_up_g
+	vnyl_fnt_space_up_h
+	vnyl_fnt_space_up_i
+	vnyl_fnt_space_up_j
+	vnyl_fnt_space_up_k
+	vnyl_fnt_space_up_l
+	vnyl_fnt_space_up_m
+	vnyl_fnt_space_up_n
+	vnyl_fnt_space_up_o
+	vnyl_fnt_space_up_p
+	vnyl_fnt_space_up_q
+	vnyl_fnt_space_up_r
+	vnyl_fnt_space_up_s
+	vnyl_fnt_space_up_t
+	vnyl_fnt_space_up_u
+	vnyl_fnt_space_up_v
+	vnyl_fnt_space_up_w
+	vnyl_fnt_space_up_x
+	vnyl_fnt_space_up_y
+	vnyl_fnt_space_up_z
+	vnyl_fnt_space_num_00
+	vnyl_fnt_space_num_01
+	vnyl_fnt_space_num_02
+	vnyl_fnt_space_num_03
+	vnyl_fnt_space_num_04
+	vnyl_fnt_space_num_05
+	vnyl_fnt_space_num_06
+	vnyl_fnt_space_num_07
+	vnyl_fnt_space_num_08
+	vnyl_fnt_space_num_09
+	vnyl_fnt_space_sc_00
+	vnyl_fnt_space_sc_01
+	vnyl_fnt_space_sc_02
+	vnyl_fnt_space_sc_03
+	vnyl_fnt_space_sc_04
+	vnyl_fnt_space_sc_05
+	vnyl_fnt_space_sc_06
+	vnyl_fnt_space_sc_07
+	vnyl_fnt_space_sc_08
+	vnyl_fnt_space_sc_09
+	vnyl_fnt_space_sc_10
+	vnyl_fnt_space_sc_11
+	vnyl_fnt_space_sc_12
+	vnyl_fnt_space_sc_13
+	vnyl_fnt_space_sc_14
+	vnyl_fnt_space_sc_15
+	vnyl_fnt_space_sc_16
+	vnyl_fnt_space_sc_17
+	vnyl_fnt_space_sc_18
+	vnyl_fnt_space_sc_19
+	vnyl_fnt_space_sc_20
+	vnyl_fnt_space_sc_21
+	vnyl_fnt_space_sc_22
+	vnyl_fnt_space_sc_23
+	vnyl_fnt_space_sc_24
+	vnyl_fnt_space_sc_25
+	vnyl_fnt_space_sc_26
+	vnyl_fnt_space_sc_27
+
+}
+
+fnt_simchimp
+{
+62
+	vnyl_fnt_simchimp_up_a
+	vnyl_fnt_simchimp_up_b
+	vnyl_fnt_simchimp_up_c
+	vnyl_fnt_simchimp_up_d
+	vnyl_fnt_simchimp_up_e
+	vnyl_fnt_simchimp_up_f
+	vnyl_fnt_simchimp_up_g
+	vnyl_fnt_simchimp_up_h
+	vnyl_fnt_simchimp_up_i
+	vnyl_fnt_simchimp_up_j
+	vnyl_fnt_simchimp_up_k
+	vnyl_fnt_simchimp_up_l
+	vnyl_fnt_simchimp_up_m
+	vnyl_fnt_simchimp_up_n
+	vnyl_fnt_simchimp_up_o
+	vnyl_fnt_simchimp_up_p
+	vnyl_fnt_simchimp_up_q
+	vnyl_fnt_simchimp_up_r
+	vnyl_fnt_simchimp_up_s
+	vnyl_fnt_simchimp_up_t
+	vnyl_fnt_simchimp_up_u
+	vnyl_fnt_simchimp_up_v
+	vnyl_fnt_simchimp_up_w
+	vnyl_fnt_simchimp_up_x
+	vnyl_fnt_simchimp_up_y
+	vnyl_fnt_simchimp_up_z
+	vnyl_fnt_simchimp_lo_a
+	vnyl_fnt_simchimp_lo_b
+	vnyl_fnt_simchimp_lo_c
+	vnyl_fnt_simchimp_lo_d
+	vnyl_fnt_simchimp_lo_e
+	vnyl_fnt_simchimp_lo_f
+	vnyl_fnt_simchimp_lo_g
+	vnyl_fnt_simchimp_lo_h
+	vnyl_fnt_simchimp_lo_i
+	vnyl_fnt_simchimp_lo_j
+	vnyl_fnt_simchimp_lo_k
+	vnyl_fnt_simchimp_lo_l
+	vnyl_fnt_simchimp_lo_m
+	vnyl_fnt_simchimp_lo_n
+	vnyl_fnt_simchimp_lo_o
+	vnyl_fnt_simchimp_lo_p
+	vnyl_fnt_simchimp_lo_q
+	vnyl_fnt_simchimp_lo_r
+	vnyl_fnt_simchimp_lo_s
+	vnyl_fnt_simchimp_lo_t
+	vnyl_fnt_simchimp_lo_u
+	vnyl_fnt_simchimp_lo_v
+	vnyl_fnt_simchimp_lo_w
+	vnyl_fnt_simchimp_lo_x
+	vnyl_fnt_simchimp_lo_y
+	vnyl_fnt_simchimp_lo_z
+	vnyl_fnt_simchimp_num_00
+	vnyl_fnt_simchimp_num_01
+	vnyl_fnt_simchimp_num_02
+	vnyl_fnt_simchimp_num_03
+	vnyl_fnt_simchimp_num_04
+	vnyl_fnt_simchimp_num_05
+	vnyl_fnt_simchimp_num_06
+	vnyl_fnt_simchimp_num_07
+	vnyl_fnt_simchimp_num_08
+	vnyl_fnt_simchimp_num_09
+
+}
+
+fnt_sdblack
+{
+62
+	vnyl_fnt_sdblack_up_a
+	vnyl_fnt_sdblack_up_b
+	vnyl_fnt_sdblack_up_c
+	vnyl_fnt_sdblack_up_d
+	vnyl_fnt_sdblack_up_e
+	vnyl_fnt_sdblack_up_f
+	vnyl_fnt_sdblack_up_g
+	vnyl_fnt_sdblack_up_h
+	vnyl_fnt_sdblack_up_i
+	vnyl_fnt_sdblack_up_j
+	vnyl_fnt_sdblack_up_k
+	vnyl_fnt_sdblack_up_l
+	vnyl_fnt_sdblack_up_m
+	vnyl_fnt_sdblack_up_n
+	vnyl_fnt_sdblack_up_o
+	vnyl_fnt_sdblack_up_p
+	vnyl_fnt_sdblack_up_q
+	vnyl_fnt_sdblack_up_r
+	vnyl_fnt_sdblack_up_s
+	vnyl_fnt_sdblack_up_t
+	vnyl_fnt_sdblack_up_u
+	vnyl_fnt_sdblack_up_v
+	vnyl_fnt_sdblack_up_w
+	vnyl_fnt_sdblack_up_x
+	vnyl_fnt_sdblack_up_y
+	vnyl_fnt_sdblack_up_z
+	vnyl_fnt_sdblack_lo_a
+	vnyl_fnt_sdblack_lo_b
+	vnyl_fnt_sdblack_lo_c
+	vnyl_fnt_sdblack_lo_d
+	vnyl_fnt_sdblack_lo_e
+	vnyl_fnt_sdblack_lo_f
+	vnyl_fnt_sdblack_lo_g
+	vnyl_fnt_sdblack_lo_h
+	vnyl_fnt_sdblack_lo_i
+	vnyl_fnt_sdblack_lo_j
+	vnyl_fnt_sdblack_lo_k
+	vnyl_fnt_sdblack_lo_l
+	vnyl_fnt_sdblack_lo_m
+	vnyl_fnt_sdblack_lo_n
+	vnyl_fnt_sdblack_lo_o
+	vnyl_fnt_sdblack_lo_p
+	vnyl_fnt_sdblack_lo_q
+	vnyl_fnt_sdblack_lo_r
+	vnyl_fnt_sdblack_lo_s
+	vnyl_fnt_sdblack_lo_t
+	vnyl_fnt_sdblack_lo_u
+	vnyl_fnt_sdblack_lo_v
+	vnyl_fnt_sdblack_lo_w
+	vnyl_fnt_sdblack_lo_x
+	vnyl_fnt_sdblack_lo_y
+	vnyl_fnt_sdblack_lo_z
+	vnyl_fnt_sdblack_num_00
+	vnyl_fnt_sdblack_num_01
+	vnyl_fnt_sdblack_num_02
+	vnyl_fnt_sdblack_num_03
+	vnyl_fnt_sdblack_num_04
+	vnyl_fnt_sdblack_num_05
+	vnyl_fnt_sdblack_num_06
+	vnyl_fnt_sdblack_num_07
+	vnyl_fnt_sdblack_num_08
+	vnyl_fnt_sdblack_num_09
+
+}
+
+
+
+
+

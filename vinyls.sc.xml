@@ -1,0 +1,1348 @@
+<scxml>
+  
+  <state id="Vinyl_Layer_Waiting">
+    <transition event="uinput.cancel_pressed"></transition>
+    <transition event="uinput.action_pressed"></transition>
+    <transition event="uinput.up"	></transition>
+    <transition event="uinput.lAnalogUp"	></transition>
+    <transition event="uinput.down"	></transition>
+    <transition event="uinput.lAnalogDown"></transition>
+    <transition event="uinput.right"	></transition>
+    <transition event="uinput.lAnalogRight"	></transition>
+    <transition event="uinput.left"	></transition>
+    <transition event="uinput.lAnalogLeft"></transition>
+    <transition event="uinput.rAnalog"  target="dummy()"></transition>
+
+    <state id="VE_WaitParent" desc="load">
+      <data name="fs_template"	  expr="2"					      ></data>
+
+      <!-- ENTER VINYL SHAPES -->
+      <state id="VE_Wait_Edit" class="UIMessageBox" type="Uninterruptible">
+        <data name="icontext" expr="Save_Icon_Loading"></data>
+        <data name="popuptype" expr="animated"></data>
+        <onshow 	expr="garage.StartEditingLayer()"></onshow>
+        
+        <transition event="game.LEResidentTextures" >
+          <action expr="UI.DeactivateAndUnfocus(VE_Wait_Edit)"></action>
+          <action expr="goto(Vinyl_Shapes)"></action>
+        </transition>
+      </state>
+
+      <!-- ENTER VINYL PRESETS -->
+      <state id="VE_Wait_Preset" class="UIMessageBox" type="Uninterruptible">
+        <data name="icontext" expr="Save_Icon_Loading"></data>
+        <data name="popuptype" expr="animated"></data>
+
+        <transition event="game.LEResidentTextures">
+          <action expr="UI.DeactivateAndUnfocus(VE_Wait_Preset)"></action>
+          <action expr="goto(Vinyl_Preset_Selection)"></action>
+        </transition>
+      </state>
+
+      <!-- PLACE VINYL PRESET -->
+      <state id="VE_Wait_PlacePreset" class="UIMessageBox" type="Uninterruptible">
+        <data name="icontext" expr="Save_Icon_GeneratingVinyls"></data>
+        <data name="popuptype" expr="animated"></data>
+
+        <transition event="game.LEResidentTextures">
+          <action expr="UI.DeactivateAndUnfocus(VE_Wait_PlacePreset)"></action>
+        </transition>
+      </state>
+
+      <!-- ENTER VINYL EDITOR -->
+      <state id="VE_Wait_Enter" class="UIMessageBox" type="Uninterruptible">
+        <data name="icontext" expr="Save_Icon_Loading"></data>
+        <data name="popuptype" expr="animated"></data>
+        <onshow 	expr="garage.StartEditingVinyl()"></onshow>
+        <onshow expr="garage.SetShop(6)" ></onshow>
+
+        <transition event="game.VinylShopEnterExitWait" >
+          <action expr="UI.DeactivateAndUnfocus(VE_Wait_Enter)"></action>
+          <action expr="goto(Select_Preset)"></action>
+        </transition>
+      
+      </state>
+
+      <!-- EXIT VINYL EDITOR -->
+      <state id="VE_Wait_Exit" class="UIMessageBox" type="Uninterruptible">
+        <data name="icontext" expr="Save_Icon_GeneratingVinyls"></data>
+        <data name="popuptype" expr="animated"></data>
+        <onshow 	expr="garage.FinishEditingVinyl()"></onshow>
+        <onshow expr="garage.SetShop(6)" ></onshow>
+        
+        <transition event="game.VinylShopEnterExitWait">
+          <action expr="UI.DeactivateAndUnfocus(VE_Wait_Exit)"></action>
+          <action expr="garage.SetShop(0)" ></action>
+          <action expr="garage.StopVinylStreaming()"></action>
+          <action expr="goto(Vinyl_Select)"></action>
+        </transition>
+      </state>
+      
+    </state>
+  </state>
+
+  <state id="myVinylColorPicker">
+     <state id="ColorPickerVinyl" desc="Color Picker">
+        <data name="fs_template"    expr="117">        </data>
+        
+        <onenter  expr="stackPush(ColorPickerVinyl)"           ></onenter>
+        <onenter  expr="nav.setSourceState(myVinylColorPicker)"></onenter>
+        <!--onexit  expr="nav.setSourceState(Vinyl_Layer)"></onexit-->
+        <onenter  expr="game.setPrompt(116)"                    ></onenter>
+        <onenter expr="garage.MatchPickerToVinylColor()"></onenter>
+        <onenter  expr="garage.SetInputDelays()"               ></onenter>
+        <onexit   expr="garage.ResetInputDelays()"             ></onexit>
+
+        <transition event="uinput.action_pressed" >
+          <action expr="game.playSound('UI_MENU_SELECT')"></action>
+           <action expr="garage.SaveCustomColor(1)"></action>
+           <action expr="goto(Layer_Color)"        ></action>
+        </transition>
+       <transition event="uinput.cancel_pressed">
+         <action expr="game.playSound('UI_MENU_BACK')"></action>
+         <action expr="Layer_Color" ></action>
+       </transition>
+        <transition event="uinput.rAnalog"                           ></transition>
+
+        <!-- Move left and right for the HUE -->
+        <transition event="uinput.l1"           target="garage.ChangeHue(1,-1)"></transition>
+        <transition event="uinput.r1"           target="garage.ChangeHue(1,1)"></transition>
+
+        <!-- Move UP and DOWN for BRIGHTNESS  -->
+        <transition event="uinput.up"	          target="garage.ChangeBrightness(1,1)"></transition>
+        <transition event="uinput.down"         target="garage.ChangeBrightness(1,-1)"></transition>
+        <!-- Move LEFT and RIGHT for BRIGHTNESS(VALUE) -->
+        <transition event="uinput.right"	      target="garage.ChangeSaturation(1,1)"></transition>
+        <transition event="uinput.left"	        target="garage.ChangeSaturation(1,-1)"></transition>
+
+       <transition event="uinput.lAnalogDown"                         ></transition>
+       <transition event="uinput.lAnalogUp"                           ></transition>
+       
+       <transition event="uinput.lAnalogNotResting"	    target="garage.ChangeSaturationBrightness(1)"></transition>
+     </state>
+  </state>
+
+  <state id="OverwriteVinylsPresetConfirmation" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed">  </transition>
+
+    <data name="title" expr="G_Overwrite_Vinyls"></data>
+    <data name="description" expr="G_ThisWillOverwriteYourPresetVinyl"></data>
+
+    <state id="OverwriteVinylsPresetConfirmation_Yes" desc="Common_Yes" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="garage.SavePresetVinyl()"></action>
+        <action expr="UI.DeactivateAndUnfocus(OverwriteVinylsPresetConfirmation)"></action>
+      </transition>
+    </state>
+    <state id="OverwriteVinylsPresetConfirmation_No" desc="Common_No" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="UI.DeactivateAndUnfocus(OverwriteVinylsPresetConfirmation)"></action>
+      </transition>
+    </state>
+
+  </state>
+
+  <state id ="VinylPresetSave">
+    <transition event="uinput.cancel_pressed">
+      <action expr="game.playSound('UI_MENU_BACK')"></action>
+      <action expr="stackPop()"></action>
+    </transition>
+    <transition event="uinput.rAnalog"  target="dummy()"></transition>
+
+    <onenter expr="game.setPrompt(146)"></onenter>
+    
+    <onenter expr="stackPush(VinylPresetSave)"></onenter>
+
+    <transition event="uinput.action_pressed">
+      <action expr="game.playSound('UI_MENU_SELECT')"></action>
+      <action expr="goto(OverwriteVinylsPresetConfirmation)" ></action>
+    </transition>
+    
+    <state id="UserPreset1" desc="VE_Preset1">
+      <onenter expr="garage.SetVinylPresetIndex(0)" ></onenter>
+    </state>
+    <state id="UserPreset2" desc="VE_Preset2">
+      <onenter expr="garage.SetVinylPresetIndex(1)" ></onenter>
+    </state>
+    <state id="UserPreset3" desc="VE_Preset3">
+      <onenter expr="garage.SetVinylPresetIndex(2)" ></onenter>
+    </state>
+
+  </state>
+
+  <state id="OverwriteVinylsConfirmation" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed">   </transition>
+
+    <data name="title" expr="G_Overwrite_Vinyls"></data>
+    <data name="description" expr="G_ThisWillOverwriteVinyls"></data>
+
+    <state id="OverwriteVinylsConfirmation_Yes" desc="OverwriteVinylsConfirmation_Yes" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="UI.DeactivateAndUnfocus(OverwriteVinylsConfirmation)"></action>
+        <action expr="game.playSound('GARAGE_VINYL_MASTER')"></action>
+        <action expr="garage.LoadPresetVinyl(VinylEditor)"></action>
+        <action expr="goto(VE_Wait_PlacePreset)"></action>
+      </transition>
+    </state>
+    <state id="OverwriteVinylsConfirmation_No" desc="OverwriteVinylsConfirmation_No" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_BACK')"></action>
+        <action expr="UI.DeactivateAndUnfocus(OverwriteVinylsConfirmation)"></action>
+      </transition>
+    </state>
+
+  </state>
+
+  <state id="VinylPasteError" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed">   </transition>
+
+    <data name="title" expr="G_Vinyl_Error"></data>
+    <data name="description" expr="G_NotEnoughLayersToPaste"></data>
+
+    <state id="VinylPasteError_Ok" desc="Common_Ok" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="UI.DeactivateAndUnfocus(VinylPasteError)"></action>
+      </transition>
+    </state>
+
+  </state>
+
+  <state id="VinylPasteError2" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed">   </transition>
+
+    <data name="title" expr="G_Vinyl_Error"></data>
+    <data name="description" expr="G_VinylPasteError"></data>
+
+    <state id="VinylPasteError2_Ok" desc="Common_Ok" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="UI.DeactivateAndUnfocus(VinylPasteError2)"></action>
+      </transition>
+    </state>
+
+  </state>
+
+  <state id="Layer_NothingMarkedError" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed">  </transition>
+
+    <data name="title" expr="G_Vinyl_Error"></data>
+    <data name="description" expr="G_NothingMarked"></data>
+
+    <state id="VinylMarkError_Ok" desc="Common_Ok" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="UI.DeactivateAndUnfocus(Layer_NothingMarkedError)"></action>
+      </transition>
+    </state>
+
+  </state>
+
+  <state id="Vinyl_Preset_Selection" desc="VE_SelectVinylPackage">
+    <transition event="uinput.cancel_pressed">
+      <action expr="game.playSound('UI_MENU_BACK')"></action>
+      <action expr="stackPop()"></action>
+    </transition>
+
+    <transition event="uinput.right">   </transition>
+    <transition event="uinput.lAnalogRight"		>   </transition>
+    <transition event="uinput.left"	>  </transition>
+    <transition event="uinput.lAnalogLeft">  </transition>
+    
+    <transition event="uinput.rAnalog"  target="dummy()"></transition>
+    <onenter expr="garage.CreateVinylPresetMenu()"></onenter>
+    <onenter expr="stackPush(Vinyl_Preset_Selection)"></onenter>
+    <!--onenter expr="garage.SetVinylPresetSelectHeight(1)"></onenter>
+    <onexit expr="garage.SetVinylPresetSelectHeight(0)"></onexit-->
+    
+    <transition event="uinput.action_pressed">
+      <action expr="game.playSound('UI_MENU_SELECT')"></action>
+      <action expr="goto(OverwriteVinylsConfirmation)" ></action>
+    </transition>
+    
+    <onenter expr="game.setPrompt(147)"></onenter>
+
+    <onenter expr="stackPush(Vinyl_Preset_Selection)"></onenter>
+    
+    <data name="fs_type"		    expr="1"					        ></data>
+    <data name="fs_template"	  expr="115"					        ></data>
+    <data name="fs_List_max"	  expr="4"					        ></data>
+    
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(0)"></onenter>
+      <!--transition event="uinput.action_pressed" target="garage.LoadPresetVinyl(0,VinylEditor)"   ></transition-->
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(1)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(2)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(3)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(4)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(5)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(6)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(7)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(8)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(9)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(10)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(11)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(12)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(13)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(14)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(15)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(16)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(17)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(18)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(19)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(20)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(21)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(22)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(23)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(24)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(25)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(26)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(27)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(28)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(29)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(30)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(31)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(32)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(33)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(34)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(35)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(36)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(37)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(38)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(39)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(40)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(41)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(42)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(43)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(44)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(45)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(46)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(47)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(48)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+    <state type="Dynamic">
+      <onenter expr="garage.SetVinylPresetIndex(49)"></onenter>
+      <data name="userdefined"	  expr="-1"					      ></data>
+    </state>
+  </state>
+  
+  <state id="Vinyl_Group_Edit" desc="Vinyl Editor">
+    <transition event="uinput.cancel_pressed" >
+      <action expr="game.playSound('UI_MENU_BACK')"></action>
+      <action expr="garage.UndoGroupMovement()"></action>
+      <action expr="stackPop()"></action>
+    </transition>
+    
+    <transition event="uinput.action_pressed" >
+      <action expr="game.playSound('UI_MENU_SELECT')"></action>
+      <action expr="garage.FinalizeGroupMovement()"></action>
+      <action expr="stackPop()"></action>
+    </transition>
+
+    <!--onenter expr="garage.StartEditingLayer()"></onenter>
+    <onexit expr="garage.FinishEditingLayer()"></onexit-->
+
+    <onenter expr="stackPush(Vinyl_Group_Edit)"></onenter>
+
+    <onenter 	expr="nav.setSourceState(Vinyl_Group_Edit)"></onenter>
+    <onexit  expr="nav.setSourceState(MenuStyleGarage)"></onexit>
+
+    <onenter expr="garage.SetInputDelays()"></onenter>
+    <onexit expr="garage.ResetInputDelays()"></onexit>
+    <onenter expr="garage.SetVinylGroupOrLayer(0)"></onenter>
+
+    <onenter expr="nav.setFlashArray('tabs',0,'Position')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',1,'Scale')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',2,'Rotate')"></onenter>
+
+    <onenter expr="nav.setFlashArray('tabs_iconID',0,32)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',1,33)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',2,34)"></onenter>
+
+
+    <onenter expr="nav.setFlashVar('tabs_count',3)"></onenter>
+    <onexit  expr="nav.setFlashVar('tabs_count',0)"></onexit>
+
+    <include src="../TabInput.sc.xml"	></include>
+
+    <transition event="uinput.rAnalog"  target="dummy()"></transition>
+
+    <transition event="uinput.lAnalogNotResting"	>
+      <!--action expr="game.playSound('UI_MENU_NAV_UP')" ></action-->
+      <action expr="garage.ChangeLayerAttribute(2)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogUp"	>
+    </transition>
+    <transition event="uinput.lAnalogDown">
+    </transition>
+    <transition event="uinput.lAnalogRight"		>
+    </transition>
+    <transition event="uinput.lAnalogLeft">
+    </transition>
+    
+    <!--transition event="uinput.lAnalogUp"	>
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeLayerAttribute(2)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogDown">
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeLayerAttribute(-2)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogRight"		>
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeLayerAttribute(1)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogLeft">
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeLayerAttribute(-1)" ></action>
+    </transition-->
+    
+    <transition event="uinput.up"	>
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeVinylCamOffset(1)" ></action>
+    </transition>
+    <transition event="uinput.down">
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeVinylCamOffset(-1)" ></action>
+    </transition>
+    <!--transition event="uinput.right">
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeLayerAttribute(1)" ></action>
+    </transition>
+    <transition event="uinput.left"	>
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeLayerAttribute(-1)" ></action>
+    </transition-->
+
+    <state id="Group_Position" desc="Position">
+      <onenter expr="nav.setFlashVar('cur_tab',1)"></onenter>
+      <onenter  expr="game.setPrompt(119)"></onenter>
+      <data name="fs_template"	  expr="104"					      ></data>
+
+      <state id="Group_X_Pos" desc="X Position">
+        <onenter expr="garage.SetLayerAttribute(Group_X_Pos,1)"></onenter>
+      </state>
+      <state id="Group_Y_Pos" desc="Y Position">
+        <onenter expr="garage.SetLayerAttribute(Group_Y_Pos,1)"></onenter>
+      </state>
+
+    </state>
+
+    <!-- Scale CHOICE -->
+    <state id="Group_Scale" desc="Scale">
+      <onenter expr="nav.setFlashVar('cur_tab',2)"></onenter>
+      <onenter  expr="game.setPrompt(120)"></onenter>
+      <data name="fs_template"	  expr="104"					      ></data>
+
+      <state id="Group_X_Scale" desc="X Scale">
+        <onenter expr="garage.SetLayerAttribute(Group_X_Scale,2)"></onenter>
+      </state>
+      <state id="Group_Y_Scale" desc="Y Scale">
+        <onenter expr="garage.SetLayerAttribute(Group_Y_Scale,2)"></onenter>
+        <data name="fs_text2" expr="'text2'"></data>
+      </state>
+    </state>
+
+    <state id="Group_Rotate" desc="Rotate">
+      <onenter expr="nav.setFlashVar('cur_tab',3)"></onenter>
+      <onenter  expr="game.setPrompt(121)"></onenter>
+      <data name="fs_template"	  expr="105"					      ></data>
+
+      <state id="Group_Rotate_Degrees" desc="Degress">
+        <onenter expr="garage.SetLayerAttribute(Group_Rotate_Degrees,3)"></onenter>
+      </state>
+    </state>
+
+  </state>
+
+  <state id="Layer_NoShapeError" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed">   </transition>
+
+    <data name="title" expr="G_invalidLayer"></data>
+    <data name="description" expr="G_PlaceAShapeBeforeEditing"></data>
+    
+    <state id="LayerError_Ok" desc="Common_Ok" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="UI.DeactivateAndUnfocus(Layer_NoShapeError)"></action>
+      </transition>
+    </state>
+    
+  </state>
+  
+  <state id="Vinyl_Layer_Edit" desc="Vinyl Editor">
+    <transition event="uinput.cancel_pressed" >
+      <action expr="game.playSound('UI_MENU_BACK')"></action>
+      <action expr="garage.UndoLayerMovement()"></action>
+      <!--action expr="garage.FinishEditingLayer()"></action-->
+      <action expr="stackPop()"></action>
+    </transition>
+    
+    <transition event="uinput.action_pressed" >
+      <action expr="game.playSound('UI_MENU_SELECT')"></action>
+      <!--action expr="garage.FinishEditingLayer()"></action-->
+      <action expr="stackPop()"></action>
+    </transition>
+
+    <!--onenter expr="garage.StartEditingLayer()"></onenter-->
+    <!--onexit expr="garage.FinishEditingLayer()"></onexit-->
+    
+    <!--onenter expr="garage.ChooseCamForVinylGroup()"></onenter-->
+    <onenter expr="stackPush(Vinyl_Layer_Edit)"></onenter>
+
+    <onenter 	expr="nav.setSourceState(Vinyl_Layer_Edit)"></onenter>
+    <onexit  expr="nav.setSourceState(MenuStyleGarage)"></onexit>
+    
+    <onenter expr="garage.SetInputDelays()"></onenter>
+    <onexit expr="garage.ResetInputDelays()"></onexit>
+    <onenter expr="garage.SetVinylGroupOrLayer(1)"></onenter>
+
+    <onenter expr="nav.setFlashArray('tabs',0,'Position')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',1,'Scale')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',2,'Rotate')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',3,'Skew')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',4,'Alpha')"></onenter>
+    <onenter expr="nav.setFlashArray('tabs',5,'Color')"></onenter>
+
+    <onenter expr="nav.setFlashArray('tabs_iconID',0,32)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',1,33)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',2,34)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',3,35)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',4,36)"></onenter>
+    <onenter expr="nav.setFlashArray('tabs_iconID',5,31)"></onenter>
+
+
+    <onenter expr="nav.setFlashVar('tabs_count',6)"></onenter>
+    <onexit  expr="nav.setFlashVar('tabs_count',0)"></onexit>
+
+    <include src="../TabInput.sc.xml"	></include>
+
+    <transition event="uinput.rAnalog"  target="dummy()"></transition>
+    <transition event="uinput.lAnalogNotResting"	>
+      <action expr="garage.ChangeLayerAttribute(2)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogUp"	>
+    </transition>
+    <transition event="uinput.lAnalogDown">
+    </transition>
+    <transition event="uinput.lAnalogRight"		>
+    </transition>
+    <transition event="uinput.lAnalogLeft">
+    </transition>
+    <!--transition event="uinput.lAnalogUp"	>
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeLayerAttribute(2)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogDown">
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeLayerAttribute(-2)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogRight"		>
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeLayerAttribute(1)" ></action>
+    </transition>
+    <transition event="uinput.lAnalogLeft">
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeLayerAttribute(-1)" ></action>
+    </transition-->
+
+    <transition event="uinput.down">
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeVinylCamOffset(-1)" ></action>
+    </transition>
+    <transition event="uinput.up"	>
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeVinylCamOffset(1)" ></action>
+    </transition>
+    <!--transition event="uinput.right">
+      <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+      <action expr="garage.ChangeLayerAttribute(1)" ></action>
+    </transition>
+    <transition event="uinput.left"	>
+      <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+      <action expr="garage.ChangeLayerAttribute(-1)" ></action>
+    </transition-->
+
+    <!-- POSITION CHOICE -->
+    <state id="Layer_Position" desc="VE_change_position">
+      <onenter expr="nav.setFlashVar('cur_tab',1)"></onenter>
+      <onenter  expr="game.setPrompt(119)"></onenter>
+      <data name="fs_template"	  expr="104"					      ></data>
+
+      <state id="Layer_X_Pos" desc="X Position">
+        <onenter expr="garage.SetLayerAttribute(Layer_X_Pos,1)"></onenter>
+      </state>
+      <state id="Layer_Y_Pos" desc="Y Position">
+        <onenter expr="garage.SetLayerAttribute(Layer_Y_Pos,1)"></onenter>
+      </state>
+
+    </state>
+
+    <!-- Scale CHOICE -->
+    <state id="Layer_Scale" desc="VE_change_scale">
+      <onenter expr="nav.setFlashVar('cur_tab',2)"></onenter>
+      <onenter  expr="game.setPrompt(120)"></onenter>
+      <data name="fs_template"	  expr="104"					      ></data>
+
+      <state id="Layer_X_Scale" desc="X Scale">
+        <onenter expr="garage.SetLayerAttribute(Layer_X_Scale,2)"></onenter>
+      </state>
+      <state id="Layer_Y_Scale" desc="Y Scale">
+        <onenter expr="garage.SetLayerAttribute(Layer_Y_Scale,2)"></onenter>
+        <data name="fs_text2" expr="'text2'"></data>
+      </state>
+    </state>
+
+    <!-- ROTATE CHOICE -->
+    <state id="Layer_Rotate" desc="VE_rotate">
+      <onenter expr="nav.setFlashVar('cur_tab',3)"></onenter>
+      <onenter  expr="game.setPrompt(121)"></onenter>
+      <data name="fs_template"	  expr="105"					      ></data>
+
+      <state id="Rotate_Degrees" desc="Degress">
+        <onenter expr="garage.SetLayerAttribute(Rotate_Degrees,3)"></onenter>
+      </state>
+    </state>
+
+    <!-- Skew CHOICE -->
+    <state id="Layer_Skew" desc="VE_skew">
+      <onenter expr="nav.setFlashVar('cur_tab',4)"></onenter>
+      <onenter  expr="game.setPrompt(122)"></onenter>
+      <data name="fs_template"	  expr="105"					      ></data>
+
+      <state id="Layer_X_Skew" desc="X Skew">
+        <onenter expr="garage.SetLayerAttribute(Layer_X_Skew,6)"></onenter>
+      </state>
+
+    </state>
+
+    <!-- Alpha Choice -->
+    <state id="Layer_Alpha" desc="G_Alpha">
+      <onenter expr="nav.setFlashVar('cur_tab',5)"></onenter>
+      <onenter  expr="game.setPrompt(153)"></onenter>
+      <data name="fs_template"    expr="116">        </data>
+      <onenter expr="garage.SetLayerAttribute(Layer_Alpha,7)"></onenter>
+      
+      <transition event="uinput.lAnalogNotResting"	></transition>
+      <transition event="uinput.lAnalogUp"	>
+        <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+        <action expr="garage.ChangeLayerAttribute(2)" ></action>
+      </transition>
+      <transition event="uinput.lAnalogDown">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="garage.ChangeLayerAttribute(-2)" ></action>
+      </transition>
+      <transition event="uinput.lAnalogRight"		>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="garage.ChangeLayerAttribute(1)" ></action>
+      </transition>
+      <transition event="uinput.lAnalogLeft">
+        <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+        <action expr="garage.ChangeLayerAttribute(-1)" ></action>
+      </transition>
+      
+      <state id="Layer_Alpha_Reverse" desc="ReverseAlpha">
+      </state>
+      
+    </state>
+    
+    <!-- Color Choice -->
+     <state id="Layer_Color" desc="Color">
+        <data name="fs_template"    expr="103">        </data>
+         <data name="fs_List_max"    expr="23">        </data>
+        <onenter expr="nav.setFlashVar('cur_tab',6)"></onenter>
+        <onenter expr="garage.SetLayerAttribute(Layer_Color,5)"></onenter>
+
+        <include    src="../MenuHorizontalInput.sc.xml"  arg="1"  ></include>
+        <transition event="game.MatchVinylColor"      target="garage.MatchVinylColor()">  </transition>        
+        <!--transition event="uinput.up"                 target="garage.AddVinylOpacity(1)"></transition-->
+        <transition event="uinput.lAnalogUp"          target="garage.AddVinylOpacity(1)"></transition>
+        <!--transition event="uinput.down"               target="garage.AddVinylOpacity(-1)"></transition-->
+        <transition event="uinput.lAnalogDown"	      target="garage.AddVinylOpacity(-1)"></transition>
+        <!--transition event="uinput.action_pressed"             target="stackPop()"></transition>
+        <transition event="uinput.cancel_pressed" >
+           <action expr="garage.UndoLayerMovement()"></action>
+           <action expr="stackPop()"></action>
+        </transition-->
+
+        <include src="elements/vinyl/Color.sc" arg="12103458" ></include>
+        <include src="elements/vinyl/Color.sc" arg="0"        ></include>
+        <include src="elements/vinyl/Color.sc" arg="15921706" ></include>
+        <include src="elements/vinyl/Color.sc" arg="9463340"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="13500674" ></include>
+        <include src="elements/vinyl/Color.sc" arg="15919630" ></include>
+        <include src="elements/vinyl/Color.sc" arg="1486887"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1487024"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1777375"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="11842462" ></include>
+        <include src="elements/vinyl/Color.sc" arg="12103458" ></include>
+        <include src="elements/vinyl/Color.sc" arg="0"        ></include>
+        <include src="elements/vinyl/Color.sc" arg="15921706" ></include>
+        <include src="elements/vinyl/Color.sc" arg="9463340"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="13500674" ></include>
+        <include src="elements/vinyl/Color.sc" arg="15919630" ></include>
+        <include src="elements/vinyl/Color.sc" arg="1486887"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1487024"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1777375"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="11842462" ></include>
+        <include src="elements/vinyl/Color.sc" arg="12103458" ></include>
+        <include src="elements/vinyl/Color.sc" arg="0"        ></include>
+        <include src="elements/vinyl/Color.sc" arg="15921706" ></include>
+        <include src="elements/vinyl/Color.sc" arg="9463340"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="13500674" ></include>
+        <include src="elements/vinyl/Color.sc" arg="15919630" ></include>
+        <include src="elements/vinyl/Color.sc" arg="1486887"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1487024"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1777375"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="11842462" ></include>
+        <include src="elements/vinyl/Color.sc" arg="12103458" ></include>
+        <include src="elements/vinyl/Color.sc" arg="0"        ></include>
+        <include src="elements/vinyl/Color.sc" arg="15921706" ></include>
+        <include src="elements/vinyl/Color.sc" arg="9463340"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="13500674" ></include>
+        <include src="elements/vinyl/Color.sc" arg="15919630" ></include>
+        <include src="elements/vinyl/Color.sc" arg="1486887"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1487024"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="1777375"  ></include>
+        <include src="elements/vinyl/Color.sc" arg="11842462" ></include>
+     </state>
+
+    <!-- MIRROR CHOICE -->
+    <!--<state id="Layer_Mirror" desc="Mirror Layer">
+      <onenter expr="nav.setFlashVar('cur_tab',5)"></onenter>
+      <onenter  expr="game.setPrompt(22)"></onenter>
+      <data name="fs_template"	  expr="107"></data>
+
+      <state id="Mirror" desc="Mirror">
+        <data name="fs_type" expr="4"></data>
+        <onenter expr="garage.SetLayerAttribute(Mirror,4)"></onenter>
+        <state id="Mirror_ON" desc="Mirror ON"></state>
+        <state id="Mirror_OFF" desc="Mirror OFF"></state>
+      </state>
+    </state>
+    -->
+  </state>
+
+   <state id="Vinyl_Shapes" desc="Vinyl Editor">
+      <onenter  expr="game.setPrompt(118)"></onenter>
+      <onenter expr="garage.SetLayerAttribute(Vinyl_Shapes,0)"></onenter>
+      <onenter expr="garage.SetVinylGroupOrLayer(1)"></onenter>
+
+      <!--onenter expr="garage.StartEditingLayer()"></onenter-->
+      <!--onexit expr="garage.FinishEditingLayer()"></onexit-->
+
+      <onenter 	expr="nav.setSourceState(Vinyl_Shapes)"></onenter>
+      <onexit  expr="nav.setSourceState(MenuStyleGarage)"></onexit>
+
+      <onenter expr="garage.ChooseCamForVinylGroup()"></onenter>
+      <onenter expr="stackPush(Vinyl_Shapes)"></onenter>
+
+      <onenter expr="garage.SetInputDelays()"></onenter>
+      <onexit expr="garage.ResetInputDelays()"></onexit>
+
+     <onenter expr="nav.setFlashVar('tabs_count',22)"></onenter>
+     <onexit  expr="nav.setFlashVar('tabs_count',0)"></onexit>
+
+     <include src="../TabInput.sc.xml"	                     ></include>
+     <include src="../MenuHorizontalInput.sc.xml"  arg="2"    ></include>
+
+     <transition event="uinput.action_pressed">
+       <action expr="game.playSound('UI_MENU_SELECT')"></action>
+       <action expr="stackPop()"></action>
+     </transition>
+     <transition event="uinput.cancel_pressed" >
+       <action expr="game.playSound('UI_MENU_BACK')"></action>
+       <action expr="garage.UndoShape()"></action>
+       <!--action expr="stackPop()"></action-->
+     </transition>
+     
+     <transition event="uinput.rAnalog"        ></transition>
+     <transition event="uinput.lAnalogUp"	></transition>
+     <transition event="uinput.lAnalogDown"> </transition>
+
+     <transition event="uinput.up"	>
+       <action expr="game.playSound('UI_MENU_NAV_UP')" ></action>
+       <action expr="garage.ChangeVinylCamOffset(1)" ></action>
+     </transition>
+     <transition event="uinput.down">
+       <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+       <action expr="garage.ChangeVinylCamOffset(-1)" ></action>
+     </transition>
+
+      <transition event="UI.ListSelectionChanged" target="nav.copyActiveChildToObject(Vinyl_Shapes,'GARAGEMOVIE','menu')"> </transition>
+
+      <include src="elements/vinyl/Shape.sc" arg="0,1,0,38,201,'VE_Animal'"         ></include>
+      <include src="elements/vinyl/Shape.sc" arg="1,2,1,21,202,'VE_Auto'"           ></include>
+      <include src="elements/vinyl/Shape.sc" arg="2,3,2,28,203,'VE_Fades'"          ></include>
+      <include src="elements/vinyl/Shape.sc" arg="3,4,3,29,204,'VE_Flames'"         ></include>
+      <include src="elements/vinyl/Shape.sc" arg="4,5,4,39,205,'VE_Flourish'"       ></include>
+      <include src="elements/vinyl/Shape.sc" arg="5,6,5,40,206,'VE_Hell'"           ></include>
+      <include src="elements/vinyl/Shape.sc" arg="6,7,6,53,207,'VE_Icon'"           ></include>
+      <include src="elements/vinyl/Shape.sc" arg="7,8,7,61,208,'VE_MftrTxt'"        ></include>
+      <include src="elements/vinyl/Shape.sc" arg="8,9,8,26,209,'VE_Shape'"          ></include>
+      <!--include src="elements/vinyl/Shape.sc" arg="9,10,24,207,'VE_Mftr'"          ></include-->
+      <include src="elements/vinyl/Shape.sc" arg="10,10,9,23,211,'VE_Stripes'"      ></include>
+      <include src="elements/vinyl/Shape.sc" arg="11,11,10,22,212,'VE_Tattoo'"       ></include>
+      <include src="elements/vinyl/Shape.sc" arg="12,12,11,25,213,'VE_Tears'"        ></include>
+      <include src="elements/vinyl/Shape.sc" arg="13,13,12,20,214,'VE_Techno'"       ></include>
+      <include src="elements/vinyl/Shape.sc" arg="14,14,13,20,215,'VE_Tribal'"       ></include>
+      <include src="elements/vinyl/Shape.sc" arg="15,15,14,26,216,'VE_Urban'"        ></include>
+      <include src="elements/vinyl/Shape.sc" arg="16,16,15,23,217,'VE_Weapons'"      ></include>      
+      <include src="elements/vinyl/Shape.sc" arg="17,17,16,63,218,'VE_amMftr'"       ></include>      
+      <include src="elements/vinyl/Shape.sc" arg="18,18,17,62,219,'VE_fontBayer'"    ></include>
+      <include src="elements/vinyl/Shape.sc" arg="19,19,18,62,220,'VE_fontRailway'"  ></include>
+      <include src="elements/vinyl/Shape.sc" arg="20,20,19,64,221,'VE_fontSpace'"    ></include>
+      <include src="elements/vinyl/Shape.sc" arg="21,21,20,62,222,'VE_fontSimChimp'" ></include>
+      <include src="elements/vinyl/Shape.sc" arg="22,22,21,62,223,'VE_fontSDBlack'"  ></include>
+   </state>
+
+   <!--state id="VinylLayerSelectMenu" desc="VE_Vinyls">
+      <data    name="fs_template"    expr="113"       ></data> 
+      
+      <onenter expr="game.setPrompt(149)"               ></onenter>
+      <onenter expr="stackPush(VinylLayerSelectMenu)" ></onenter>
+
+      <include src="../MenuInput.sc.xml"  arg="1"              ></include>
+      <transition event="uinput.cancel_pressed"   target="stackPop()"  ></transition>
+      <transition event="uinput.rAnalog"                       ></transition>
+      <transition event="uinput.left"		                     ></transition>
+      <transition event="uinput.lAnalogLeft"	                  ></transition>
+      <transition event="uinput.right"				               ></transition>
+      <transition event="uinput.lAnalogRight"	               ></transition>
+
+      <state id="VE_Copy_Layer"        ><transition event="uinput.action_pressed" target="garage.CopyLayer()"                      ></transition></state>
+      <state id="VE_Cut_Layer"         ><transition event="uinput.action_pressed" target="garage.CutLayer()"                       ></transition></state>
+      <state id="VE_Paste_Layer"       ><transition event="uinput.action_pressed" target="garage.PasteLayer()"                     ></transition></state>
+      <state id="VE_Insert_Layer"      ><transition event="uinput.action_pressed" target="garage.InsertLayer()"                    ></transition></state>
+      <state id="VE_Mark_All_Layers"   ><transition event="uinput.action_pressed" target="garage.MarkAllLayers(1,VinylLayerSelect)"></transition></state>
+      <state id="VE_UnMark_All_Layers" ><transition event="uinput.action_pressed" target="garage.MarkAllLayers(0,VinylLayerSelect)"></transition></state>
+   </state-->
+
+   <state id="VinylLayerSelect" desc="VE_Vinyls">
+     <transition event="uinput.cancel_pressed">
+       <action expr="game.playSound('UI_MENU_BACK')"></action>
+       <action expr="garage.ChooseBButtonFunction()"></action>
+     </transition>
+
+     <onenter expr="game.setPrompt(128)"></onenter>
+     <onenter expr="stackPush(VinylLayerSelect)"></onenter>
+     <onenter expr="garage.UpdateLayerTabs()"    ></onenter>
+     <onenter expr="garage.UpdateClipboard()"></onenter>
+     <onenter expr="nav.setFlashVar('menu.List_max',10)"></onenter>
+     <!--onenter expr="garage.SetCurrentVinylLayer(0)"></onenter-->
+      
+     <!--VinylLayerSelect-->
+     <onenter expr="garage.SetVinylGroupOrLayer(0)"></onenter>
+     <onenter expr="garage.ToggleLayerSelectTemplate(101)"></onenter>
+
+     <transition event="uinput.rAnalog"                                               ></transition>
+     <transition event="uinput.action_pressed">
+       <action expr="game.playSound('UI_MENU_SELECT')"></action>
+       <action expr="garage.ChooseAButtonFunction()"      ></action>
+     </transition>
+     <transition event="uinput.l3">
+       <action expr="game.playSound('UI_MENU_SELECT')"></action>
+       <action expr="garage.MarkLayer()"></action>
+     </transition>
+     <transition event="uinput.x_pressed">
+       <action expr="game.playSound('UI_MENU_SELECT')"></action>
+       <action expr="garage.ChooseEditOption()">         </action>
+     </transition>
+     <transition event="uinput.y_pressed">
+       <action expr="game.playSound('UI_MENU_SELECT')"></action>
+       <action expr="garage.ToggleLayerSelectTemplate(-1)"></action>
+     </transition>
+
+     <transition event="nav.flashTransitionComplete">
+       <action expr="garage.UpdateLayerTabs()"></action>
+       <action expr="garage.RefreshSelectedVinylIcons()"></action>
+     </transition>
+
+
+     <!--include    src="../MenuHorizontalInput.sc.xml"  arg="1"  ></include>
+      <transition event="uinput.up"></transition>
+      <transition event="uinput.lAnalogUp"></transition>
+      <transition event="uinput.down"></transition>
+      <transition event="uinput.lAnalogDown"></transition>
+      <data name="fs_template"    expr="101">        </data-->
+
+     <include    src="../MenuInput.sc.xml"  arg="2,1"  ></include>
+     <data name="fs_template"    expr="101">        </data>
+
+     <include src="elements/vinyl/Layer.sc" arg="0"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="1"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="2"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="3"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="4"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="5"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="6"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="7"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="8"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="9"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="10"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="11"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="12"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="13"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="14"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="15"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="16"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="17"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="18"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="19"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="20"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="21"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="22"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="23"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="24"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="25"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="26"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="27"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="28"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="29"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="30"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="31"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="32"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="33"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="34"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="35"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="36"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="37"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="38"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="39"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="40"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="41"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="42"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="43"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="44"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="45"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="46"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="47"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="48"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="49"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="50"      ></include> 
+     <include src="elements/vinyl/Layer.sc" arg="51"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="52"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="53"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="54"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="55"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="56"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="57"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="58"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="59"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="60"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="61"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="62"      ></include>
+     <include src="elements/vinyl/Layer.sc" arg="63"      ></include>
+   </state>
+
+   <state id="VinylGroupSelect" desc="VE_Group_Select">
+     <transition event="uinput.cancel_pressed">
+       <action expr="game.playSound('UI_MENU_BACK')"></action>
+       <action expr="stackPop()"></action>
+    </transition>
+
+    <onenter expr="game.setPrompt(117)"></onenter>
+    <onenter expr="stackPush(VinylGroupSelect)"></onenter>
+    <onenter expr="garage.SetVinylGroupOrLayer(0)"></onenter>
+
+     <onenter expr="garage.MarkAllLayers(0,VinylLayerSelect)"></onenter>
+     
+     <!--transition event="uinput.y_pressed" target="goto(VinylGroupSelectMenu)" ></transition-->
+     <transition event="uinput.action_pressed">
+       <action expr="game.playSound('UI_MENU_SELECT')"></action>
+       <action expr="garage.GotoVinylLayerSelectChild()" ></action>
+     </transition>
+     <!--transition event="uinput.x_pressed">
+        <action 	expr="goto(Vinyl_Group_Edit)"   ></action>
+    </transition-->
+
+     <transition event="uinput.rAnalog"  target="dummy()"></transition>
+     <transition event="uinput.up"></transition>
+     <transition event="uinput.lAnalogUp"></transition>
+     <transition event="uinput.down"></transition>
+     <transition event="uinput.lAnalogDown"></transition>
+     <transition event="uinput.left"		>   </transition>
+     <transition event="uinput.lAnalogLeft"	>   </transition>
+     <transition event="uinput.right"				>   </transition>
+     <transition event="uinput.lAnalogRight"	>   </transition>
+
+     <data name="fs_template"    expr="110">        </data>
+
+     <state id="VE_Top_Group" desc="VE_Top_Group">
+      
+      <transition event="uinput.up">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Left_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogUp">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Left_Group)"   ></action>
+      </transition>
+      
+      <transition event="uinput.down">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Right_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogDown">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Right_Group)"   ></action>
+      </transition>
+      
+      <transition event="uinput.left"		>
+        <action expr="garage.ChooseVinylGroup()"></action>
+      </transition>
+      <transition event="uinput.lAnalogLeft"	>
+        <action expr="garage.ChooseVinylGroup()"></action>
+      </transition>
+
+      <transition event="uinput.right"				>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Front_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogRight"	>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Front_Group)"   ></action>
+      </transition>
+      
+      <onenter expr="garage.SetCurrentVinylGroup(0,-1)"></onenter>
+    </state>
+    
+    <state id="VE_Left_Group" desc="VE_Left_Group">
+
+      <transition event="uinput.down">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogDown">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+
+      <onenter expr="garage.SetCurrentVinylGroup(1,-1)"></onenter>
+    </state>
+
+    <state id="VE_Right_Group" desc="VE_Right_Group">
+
+      <transition event="uinput.up">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogUp">
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <onenter expr="garage.SetCurrentVinylGroup(2,-1)"></onenter>
+    </state>
+
+    <state id="VE_Front_Group" desc="VE_Front_Group">
+      
+      <transition event="uinput.left"		> 
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+     </transition>
+      <transition event="uinput.lAnalogLeft"	>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+
+      <onenter expr="garage.SetCurrentVinylGroup(3,-1)"></onenter>
+    </state>
+    
+    <state id="VE_Rear_Group" desc="VE_Rear_Group">
+      
+      <transition event="uinput.right"				> 
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogRight"	>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <onenter expr="garage.SetCurrentVinylGroup(4,-1)"></onenter>
+    </state>
+    
+    <!--state id="VE_Spoiler_Group">
+      <transition event="uinput.left"		>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Rear_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogLeft"	>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Rear_Group)"   ></action>
+      </transition>
+
+      <transition event="uinput.right"				>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <transition event="uinput.lAnalogRight"	>
+        <action expr="game.playSound('UI_MENU_NAV_DOWN')" ></action>
+        <action expr="goto(VE_Top_Group)"   ></action>
+      </transition>
+      <onenter expr="garage.SetCurrentVinylGroup(5,-1)"></onenter>
+    </state-->
+    
+  </state>
+
+  <state id="RemoveVinylsConfirmation" class="UIMessageBox">
+    <transition event="uinput.cancel_pressed"></transition>
+
+    <data name="title" expr="G_RemoveAllVinyls"></data>
+    <data name="description" expr="G_AreYouSure_RemoveVinyls"></data>
+
+    <onshow expr="garage.SetVinylPresetIndex(-1)"></onshow>
+    
+    <state id="RemoveVinylsConfirmation_Yes" desc="Common_Yes" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="UI.DeactivateAndUnfocus(RemoveVinylsConfirmation)"></action>
+        <action expr="garage.LoadPresetVinyl(VinylEditor)"></action>
+      </transition>
+    </state>
+    <state id="RemoveVinylsConfirmation_No" desc="Common_No" class="UIComponent">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="UI.DeactivateAndUnfocus(RemoveVinylsConfirmation)"></action>
+      </transition>
+    </state>
+
+  </state>
+
+  <state id="VinylEditor" desc="VE_VinylEditor">
+    <data name="fs_template"    expr="42">        </data>
+
+    <include src="../MenuInput.sc.xml"     arg="1"></include>
+    <transition event="uinput.cancel_pressed">
+      <action expr="game.playSound('UI_MENU_BACK')"></action>
+      <action expr="Exit_Vinyl_Yes"></action>
+    </transition>
+    <transition event="uinput.rAnalog"     ></transition>
+    <transition event="uinput.left"		   ></transition>
+    <transition event="uinput.lAnalogLeft"	></transition>
+    <transition event="uinput.right"			></transition>
+    <transition event="uinput.lAnalogRight"></transition>
+
+    <onenter expr="nav.setTargetMovie('GARAGEMOVIE')" ></onenter>
+    <onenter expr="nav.setFlashVar('cur_visibility',1)"></onenter>
+    <onenter expr="stackPush(VinylEditor)"></onenter>
+    <onenter  expr="nav.setFlashVar('tabs_count',0)"></onenter>
+    <onenter expr="garage.EnterTopLevelVinylMenu(4)" ></onenter>
+
+    <!--onexit  expr="nav.setSourceState(MenuStyleGarage)"></onexit>
+    <onexit  expr="game.setPrompt(2)"></onexit-->
+    <onenter  expr="garage.ForceCameraTransition(21)" ></onenter>
+    <onenter expr="game.setPrompt(106)"></onenter>
+
+    <state id="Select_Preset"           desc="VE_SelectVinylPackage"  >
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="Vinyl_Preset_Selection" ></action>
+      </transition>
+    </state>
+    
+    <state id="Create_Edit_Vinyls"      desc="VE_CreateEditVinyls"    >
+      <transition event="uinput.action_pressed" >
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="VE_Top_Group" ></action>
+      </transition>
+    </state>
+    
+    <state id="Remove_All_Vinyls"       desc="VE_RemoveAllVinyls"     >
+      <transition event="uinput.action_pressed" >
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="RemoveVinylsConfirmation" ></action>
+      </transition>
+    </state>
+    
+    <state id="Save_As_Vinyl_Package"   desc="VE_SaveAsVinylPackage"  >
+      <transition event="uinput.action_pressed" >
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="VinylPresetSave" ></action>
+      </transition>
+    </state>
+    
+    <state id="Exit_Vinyl_Shop"         desc="VE_ExitVinylEditor">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <action expr="goto(Exit_Vinyl_Yes)"></action>
+      </transition>
+    </state>
+    
+   </state>
+  
+  <state id="G_ConfirmExitVinyls" desc="G_ConfirmExitVinyls">
+    <!--transition event="uinput.cancel_pressed" target="UI.DeactivateAndUnfocus(G_ConfirmExitVinyls)"></transition-->
+    <transition event="uinput.cancel_pressed">
+      <action expr="game.playSound('UI_MENU_BACK')"></action>
+      <action expr="stackPop()"></action>
+    </transition>
+
+    <onenter expr="stackPush(G_ConfirmExitVinyls)"></onenter>
+
+    <!--data name="title" expr="G_ExitVinylEditor"></data>
+    <data name="description" expr="G_DoYouWant_ExitVinylShop"></data-->
+
+    <state id="Exit_Vinyl_Yes" desc="Common_Yes">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <!--action expr="UI.DeactivateAndUnfocus(G_ConfirmExitVinyls)"></action-->
+        <action expr="goto(VE_Wait_Exit)"></action>
+      </transition>
+    </state>
+
+    <state id="Exit_Vinyl_No" desc="Common_No">
+      <transition event="uinput.action_pressed">
+        <action expr="game.playSound('UI_MENU_SELECT')"></action>
+        <!--action expr="UI.DeactivateAndUnfocus(G_ConfirmExitVinyls)"></action-->
+        <action expr="stackPop()"></action>
+      </transition>
+    </state>
+  </state>
+
+</scxml>

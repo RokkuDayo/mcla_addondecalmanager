@@ -47,6 +47,7 @@ PICTURES = 'files/resources/ui/textures/'
 # the folder of the EXE when packaged, of this script otherwise
 APP_DIR = Path(sys.executable if getattr(sys, 'frozen', False) else __file__).resolve().parent
 BUNDLE_DIR = Path(getattr(sys, '_MEIPASS', APP_DIR))     # files packed into the EXE
+VERSION = '1.2'
 MOD_TOML = ('title = "Add-on Decals"\r\n'
             'description = "Custom vinyls added with Decal Manager."\r\n'
             'author = "Decal Manager"\r\n'
@@ -156,6 +157,15 @@ class NoVinylMod(ValueError):
     pass
 
 
+def packed_originals():
+    """The folder holding all three game files: beside the app first, then inside
+    the EXE. None if neither has them."""
+    for folder in (APP_DIR, BUNDLE_DIR):
+        if all((folder / Path(rel).name).is_file() for rel in (SHAPES, ASPECT, MENU)):
+            return folder
+    return None
+
+
 def create_mod(folder, originals):
     """Make a new vinyl mod from the game's own three files, found anywhere under
     `originals`. Existing files are never overwritten. Returns the mod's path."""
@@ -167,8 +177,10 @@ def create_mod(folder, originals):
     files = {}
     for rel in (SHAPES, ASPECT, MENU):
         name = Path(rel).name
-        found = sorted(p for p in Path(originals).rglob('*')
-                       if p.is_file() and p.name.lower() == name)
+        found = [Path(originals) / name]            # directly there, else search below
+        if not found[0].is_file():
+            found = sorted(p for p in Path(originals).rglob('*')
+                           if p.is_file() and p.name.lower() == name)
         if not found:
             raise ValueError('%s was not found in that folder.' % name)
         if len({p.read_bytes() for p in found}) > 1:
@@ -498,7 +510,7 @@ class App(tk.Tk):
         self._scale = min(max(1.0, self.winfo_fpixels('1i') / 96.0), 2.0)
         self.preview_box = self.px(288)
 
-        self.title('MC:LA Decal Manager')
+        self.title('MC:LA Decal Manager ' + VERSION)
         w = min(self.px(1160), self.winfo_screenwidth() - 40)
         h = min(self.px(640), self.winfo_screenheight() - 80)
         self.geometry(f'{w}x{h}')
@@ -820,13 +832,25 @@ class App(tk.Tk):
     def open_mod(self):
         if self.busy:
             return
-        path = self.folder.get().strip()
+        path = self.folder.get().strip().strip('"').strip()     # "Copy as path" adds quotes
+        self.folder.set(path)
         try:
             try:
                 self.mod = Mod(path)
             except NoVinylMod:
-                if not (path and Path(path).is_dir() and self.offer_new_mod(path)):
-                    raise
+                if not path:
+                    raise ValueError('Choose your LARecomp mods folder first.')
+                folder = Path(path)
+                # a mods folder that does not exist yet can be created along with the mod
+                if not folder.is_dir() and not (folder.name.lower() in ('mods', 'custom_vinyls')
+                                                and folder.parent.is_dir()):
+                    raise ValueError('This folder does not exist:\n' + path)
+                if not self.offer_new_mod(folder):
+                    self.mod = None
+                    self.clear_view()
+                    self.set_status('No mod was created. Press Reload to be asked again.', warn=True)
+                    self.update_controls()
+                    return
                 self.mod = Mod(path)
         except Exception as e:
             self.mod = None
@@ -857,15 +881,16 @@ class App(tk.Tk):
 
     def offer_new_mod(self, folder):
         """Ask to create a vinyl mod. True if one was made."""
-        if not messagebox.askyesno(
-            'No vinyl mod yet',
-            'There is no vinyl mod in that folder. Create one?\n\n'
-            'You will need to choose a folder holding these three original game files, '
-            'extracted from the game archives:\n\n'
-            '  vinyl_shapes.list\n  vinyl_aspect_ratios.list\n  vinyls.sc.xml',
-        ):
+        originals = packed_originals()
+        question = 'There is no vinyl mod in that folder. Create one?'
+        if not originals:
+            question += ('\n\nYou will need to choose a folder holding these three original game '
+                         'files, extracted from the game archives:\n\n'
+                         '  vinyl_shapes.list\n  vinyl_aspect_ratios.list\n  vinyls.sc.xml')
+        if not messagebox.askyesno('No vinyl mod yet', question):
             return False
-        originals = filedialog.askdirectory(title='Folder with the three original game files')
+        originals = originals or filedialog.askdirectory(
+            title='Folder with the three original game files')
         if not originals:
             return False
         create_mod(folder, originals)
