@@ -248,7 +248,8 @@ def make_resource(name, w, h, fmt):
             break
         total += surface(w >> level, h >> level)
 
-    shift = 6 if total % 16384 == 0 else 4
+    # The largest level must fit inside one memory page, or the game shows noise.
+    shift = max(4, base_size.bit_length() - 9)
     pages = align(total, 256 << shift) // (256 << shift)
     psize = pages * (256 << shift)
     flags = 0xC0000000 | shift << 26 | pages << 15 | 16     # 16 x 256 byte metadata

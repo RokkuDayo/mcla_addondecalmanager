@@ -47,7 +47,7 @@ PICTURES = 'files/resources/ui/textures/'
 # the folder of the EXE when packaged, of this script otherwise
 APP_DIR = Path(sys.executable if getattr(sys, 'frozen', False) else __file__).resolve().parent
 BUNDLE_DIR = Path(getattr(sys, '_MEIPASS', APP_DIR))     # files packed into the EXE
-VERSION = '1.2'
+VERSION = '1.3'
 MOD_TOML = ('title = "Add-on Decals"\r\n'
             'description = "Custom vinyls added with Decal Manager."\r\n'
             'author = "Decal Manager"\r\n'
@@ -74,9 +74,15 @@ def pad(img, w, h):
 
 
 def prepare_texture(img):
-    """Crop to the visible pixels, keep a clear MARGIN around them and expand to
-    powers of two, at most MAX_SIDE."""
+    """Images whose sides are already powers of two are not cropped or padded, only
+    scaled down evenly if a side is over MAX_SIDE. Others are cropped to the visible pixels, given a clear MARGIN and
+    expanded to powers of two, at most MAX_SIDE."""
     img = img.convert('RGBA')
+    shrink = max(1, max(img.size) // MAX_SIDE)
+    if all(n == next_pow2(n) and n // shrink >= 32 for n in img.size):
+        if shrink > 1:
+            img = img.resize((img.width // shrink, img.height // shrink), Image.LANCZOS)
+        return img
     box = img.getchannel('A').getbbox()         # None if fully transparent
     if box:
         img = img.crop(box)
@@ -88,6 +94,13 @@ def prepare_texture(img):
         size = (max(1, round(img.width * scale)), max(1, round(img.height * scale)))
         img = img.resize(size, Image.LANCZOS)
     return pad(img, next_pow2(img.width + 2 * MARGIN), next_pow2(img.height + 2 * MARGIN))
+
+
+def file_size(path):
+    if not path.is_file():
+        return '—'
+    kb = path.stat().st_size / 1024
+    return f'{kb:.0f} KB' if kb >= 100 else f'{kb:.1f} KB'
 
 
 def name_hash(text):
@@ -520,7 +533,7 @@ class App(tk.Tk):
         w = min(self.px(1160), self.winfo_screenwidth() - 40)
         h = min(self.px(640), self.winfo_screenheight() - 80)
         self.geometry(f'{w}x{h}')
-        self.minsize(min(self.px(980), w), min(self.px(590), h))
+        self.minsize(min(self.px(1052), w), min(self.px(590), h))
         self.protocol('WM_DELETE_WINDOW', self.on_close)
 
         self.mod = None
@@ -639,12 +652,13 @@ class App(tk.Tk):
         list_frame.columnconfigure(0, weight=1)
         list_frame.rowconfigure(0, weight=1)
         self.decals = ttk.Treeview(
-            list_frame, columns=('format', 'aspect', 'status'), selectmode='browse'
+            list_frame, columns=('format', 'aspect', 'size', 'status'), selectmode='browse'
         )
         for col, text, width, anchor, stretch in (
             ('#0', 'Custom decal', 190, 'w', True),
             ('format', 'Format', 64, 'center', False),
             ('aspect', 'Aspect', 66, 'center', False),
+            ('size', 'Size', 72, 'e', False),
             ('status', 'Status', 136, 'w', False),
         ):
             self.decals.heading(col, text=text, anchor=anchor)
@@ -953,7 +967,7 @@ class App(tk.Tk):
             st = self.mod.status(cat, name)
             self.decals.insert(
                 '', 'end', iid=name, text=name,
-                values=(fmt, aspect_label, st),
+                values=(fmt, aspect_label, file_size(self.mod.xshp(name)), st),
                 tags=('ok' if st == 'OK' else 'warn',),
             )
 
