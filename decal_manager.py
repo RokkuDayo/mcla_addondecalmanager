@@ -54,6 +54,7 @@ MOD_TOML = ('title = "Add-on Decals"\r\n'
             'version = "1.0"\r\n')
 CONFIG = Path.home() / '.mcla_decal_manager.json'
 MAX_SIDE = 1024
+MARGIN = 2               # clear pixels kept around the artwork
 FORMATS = ('DXT5', 'DXT1', 'DXT3')
 ASPECTS = {'Auto': None, 'Square (1)': '1', 'Wide (0)': '0'}
 
@@ -72,16 +73,21 @@ def pad(img, w, h):
     return canvas
 
 
-def prepare_texture(img, fmt):
-    """Expand to powers of two, at most 1024, and within the game's vinyl memory."""
+def prepare_texture(img):
+    """Crop to the visible pixels, keep a clear MARGIN around them and expand to
+    powers of two, at most MAX_SIDE."""
     img = img.convert('RGBA')
-    if max(img.size) > MAX_SIDE:
-        img.thumbnail((MAX_SIDE, MAX_SIDE), Image.LANCZOS)
-    img = pad(img, next_pow2(img.width), next_pow2(img.height))
-    while (len(png2xshp.make_resource('x', img.width, img.height, fmt)[2])
-           > png2xshp.MAX_PIXEL_BYTES):
-        img = img.resize((img.width // 2, img.height // 2), Image.LANCZOS)
-    return img
+    box = img.getchannel('A').getbbox()         # None if fully transparent
+    if box:
+        img = img.crop(box)
+    # The power of two is chosen from the artwork alone, so that the margin never
+    # doubles a side (512 stays 512); the artwork shrinks by a few pixels instead.
+    room = [min(next_pow2(n), MAX_SIDE) - 2 * MARGIN for n in img.size]
+    scale = min(1, room[0] / img.width, room[1] / img.height)
+    if scale < 1:
+        size = (max(1, round(img.width * scale)), max(1, round(img.height * scale)))
+        img = img.resize(size, Image.LANCZOS)
+    return pad(img, next_pow2(img.width + 2 * MARGIN), next_pow2(img.height + 2 * MARGIN))
 
 
 def name_hash(text):
@@ -414,11 +420,11 @@ class Mod:
         """Generate both files. Nothing in the mod changes unless both succeed."""
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            tex = prepare_texture(img, fmt)
+            tex = prepare_texture(img)
             tex.save(tmp / 'in.png')
             png2xshp.build(str(tmp / 'in.png'), 'vehicle/shared_vinyl/bitmap/' + name,
-                           fmt, str(tmp / 'out.xshp'))
-            write_thumbnail(img, self.thumb_name(cat, name), tmp / 'out.xtd')
+                           fmt, str(tmp / 'out.xshp'), limit=False)
+            write_thumbnail(tex, self.thumb_name(cat, name), tmp / 'out.xtd')
             self.replace_file(self.xshp(name), (tmp / 'out.xshp').read_bytes())
             self.replace_file(self.xtd(cat, name), (tmp / 'out.xtd').read_bytes())
         (self.data / 'sources').mkdir(parents=True, exist_ok=True)
