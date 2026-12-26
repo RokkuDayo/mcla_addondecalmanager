@@ -26,8 +26,6 @@ Python app for importing images as custom vinyls into "Midnight Club: Los Angele
 
 7. Once imported, the image will be automatically be converted to what the game needs. No need to change any of the conversion settings if you don't know what they do.
 
-8. Press "Rebuilt all" at the bottom whenever you are done adding decals.
-
 9. Boot the game and enjoy your new vinyls.
 
 <img width="1179" height="689" alt="Untitled-1" src="https://github.com/user-attachments/assets/9d10cd5f-83a3-427a-86a0-21d0eac8c702" />
